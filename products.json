@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T16:54:18.957Z",
+  "updated": "2026-12-09T16:58:13.663Z",
   "items": [
     {
       "inStock": true,
@@ -25,10 +25,10 @@
     },
     {
       "id": "mxgdb2kyu2eg",
-      "name": "Bigoo",
+      "name": "Bigoo crate",
       "price": 46,
       "category": "Drinks",
-      "unit": "crt",
+      "unit": "",
       "inStock": true,
       "added": "2026-12-09",
       "changed": "2026-12-09",
