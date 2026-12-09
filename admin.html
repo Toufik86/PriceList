@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price list admin</title>
+<style>
+  :root{color-scheme:light dark;--bg:#f3f7f4;--ink:#14261e;--box:#fff;--line:#b9cabf;--go:#0b6b4f}
+  @media (prefers-color-scheme:dark){:root{--bg:#101a15;--ink:#e7f0ea;--box:#1a2720;--line:#3c5247;--go:#2f9c78}}
+  body{font:16px system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:34rem;margin:auto;padding:1rem}
+  input,button{font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:6px;background:var(--box);color:var(--ink);box-sizing:border-box}
+  input{width:100%;margin-bottom:.5rem}
+  button{cursor:pointer}
+  .go{background:var(--go);color:#fff;border-color:var(--go)}
+  li{display:flex;gap:.5rem;align-items:center;padding:.4rem 0;border-bottom:1px dashed var(--line)}
+  li span{flex:1}
+  ul{list-style:none;padding:0}
+</style>
+</head>
+<body>
+<h1>Price list admin</h1>
+<input id="owner" placeholder="GitHub username">
+<input id="repo" placeholder="Repository name">
+<input id="token" type="password" placeholder="GitHub token">
+<button id="load">Load products</button>
+
+<h2>Add or change a product</h2>
+<input id="name" placeholder="Product name">
+<input id="price" type="number" step="0.01" min="0" placeholder="Price (GH₵)">
+<button id="add">Add to list</button>
+
+<ul id="list"></ul>
+<button id="publish" class="go" disabled>Publish changes</button>
+<p id="msg" role="status"></p>
+
+<script>
+const $ = id => document.getElementById(id);
+let products = [], sha = null;
+
+const say = text => $('msg').textContent = text;
+
+async function github(options = {}) {
+  const url = `https://api.github.com/repos/${$('owner').value.trim()}/${$('repo').value.trim()}/contents/products.json`;
+  const res = await fetch(url, {
+    ...options,
+    cache: 'no-store',
+    headers: {
+      Authorization: `Bearer ${$('token').value.trim()}`,
+      Accept: 'application/vnd.github+json'
+    }
+  });
+  if (!res.ok) throw new Error(`GitHub said ${res.status}. Check your details, or load again.`);
+  return res.json();
+}
+
+// These two keep letters like ɛ and ɔ safe
+const decode = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, '')), c => c.charCodeAt(0)));
+const encode = text => btoa(Array.from(new TextEncoder().encode(text), b => String.fromCharCode(b)).join(''));
+
+function draw() {
+  $('list').replaceChildren(...products.map((p, i) => {
+    const li = document.createElement('li');
+    const span = document.createElement('span');
+    span.textContent = `${p.name}: GH₵ ${p.price.toFixed(2)}`;
+    const del = document.createElement('button');
+    del.textContent = 'Remove';
+    del.onclick = () => { products.splice(i, 1); draw(); say('Not published yet.'); };
+    li.append(span, del);
+    return li;
+  }));
+}
+
+$('load').onclick = async () => {
+  try {
+    say('Loading…');
+    const file = await github();
+    products = JSON.parse(decode(file.content));
+    sha = file.sha;
+    $('publish').disabled = false;
+    draw();
+    say(`Loaded ${products.length} products.`);
+  } catch (e) { say(e.message); }
+};
+
+$('add').onclick = () => {
+  if (!sha) return say('Load products first.');
+  const name = $('name').value.trim();
+  const price = parseFloat($('price').value);
+  if (!name || !(price >= 0)) return say('Type a name and a price.');
+  const old = products.find(p => p.name.toLowerCase() === name.toLowerCase());
+  if (old) old.price = price; else products.push({ name, price });
+  products.sort((a, b) => a.name.localeCompare(b.name));
+  $('name').value = $('price').value = '';
+  draw();
+  say('Not published yet.');
+};
+
+$('publish').onclick = async () => {
+  $('publish').disabled = true;
+  try {
+    say('Publishing…');
+    const result = await github({
+      method: 'PUT',
+      body: JSON.stringify({
+        message: 'Update products',
+        content: encode(JSON.stringify(products, null, 2)),
+        sha
+      })
+    });
+    sha = result.content.sha;
+    say('Published. The app may take a few minutes to show it.');
+  } catch (e) { say(e.message); }
+  $('publish').disabled = false;
+};
+</script>
+</body>
+</html>
