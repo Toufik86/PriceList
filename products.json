@@ -1,0 +1,7 @@
+{
+  "updated": "2026-12-09T12:00:00.000Z",
+  "items": [
+    { "id": "milk", "name": "Milk", "price": 12.5, "category": "Dairy", "unit": "1 L", "inStock": true, "added": "2026-12-01", "changed": "2026-12-01", "was": null },
+    { "id": "sugar", "name": "Sugar", "price": 18, "category": "Groceries", "unit": "1 kg", "inStock": true, "added": "2026-12-01", "changed": "2026-12-01", "was": null }
+  ]
+}
