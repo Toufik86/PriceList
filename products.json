@@ -1,7 +1,27 @@
 {
-  "updated": "2026-12-09T12:00:00.000Z",
+  "updated": "2026-12-09T16:31:42.525Z",
   "items": [
-    { "id": "milk", "name": "Milk", "price": 12.5, "category": "Dairy", "unit": "1 L", "inStock": true, "added": "2026-12-01", "changed": "2026-12-01", "was": null },
-    { "id": "sugar", "name": "Sugar", "price": 18, "category": "Groceries", "unit": "1 kg", "inStock": true, "added": "2026-12-01", "changed": "2026-12-01", "was": null }
+    {
+      "inStock": true,
+      "category": "Dairy",
+      "unit": "1 L",
+      "was": null,
+      "added": "2026-12-01",
+      "changed": "2026-12-01",
+      "id": "milk",
+      "name": "Milk",
+      "price": 12.5
+    },
+    {
+      "inStock": true,
+      "category": "Groceries",
+      "unit": "bowl",
+      "was": 18,
+      "added": "2026-12-01",
+      "changed": "2026-12-09",
+      "id": "sugar",
+      "name": "Sugar",
+      "price": 30
+    }
   ]
 }
