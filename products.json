@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T16:31:42.525Z",
+  "updated": "2026-12-09T16:54:18.957Z",
   "items": [
     {
       "inStock": true,
@@ -22,6 +22,17 @@
       "id": "sugar",
       "name": "Sugar",
       "price": 30
+    },
+    {
+      "id": "mxgdb2kyu2eg",
+      "name": "Bigoo",
+      "price": 46,
+      "category": "Drinks",
+      "unit": "crt",
+      "inStock": true,
+      "added": "2026-12-09",
+      "changed": "2026-12-09",
+      "was": 3
     }
   ]
 }
