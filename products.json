@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T16:58:13.663Z",
+  "updated": "2026-12-09T17:05:36.924Z",
   "items": [
     {
       "inStock": true,
@@ -33,6 +33,28 @@
       "added": "2026-12-09",
       "changed": "2026-12-09",
       "was": 3
+    },
+    {
+      "id": "mxgdpi6ef2eu",
+      "name": "verna medium",
+      "category": "water",
+      "unit": "",
+      "inStock": true,
+      "price": 4,
+      "added": "2026-12-09",
+      "changed": "2026-12-09",
+      "was": null
+    },
+    {
+      "id": "mxgdpzgxgqth",
+      "name": "verna medium crate",
+      "category": "water",
+      "unit": "",
+      "inStock": true,
+      "price": 35,
+      "added": "2026-12-09",
+      "changed": "2026-12-09",
+      "was": null
     }
   ]
 }
