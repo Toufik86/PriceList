@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T15:05:18.536Z",
+  "updated": "2026-12-10T15:15:55.382Z",
   "items": [
     {
       "inStock": true,
@@ -16,12 +16,12 @@
       "inStock": true,
       "category": "Groceries",
       "unit": "null",
-      "was": 37,
+      "was": 18,
       "added": "2026-12-01",
       "changed": "2026-12-10",
       "id": "sugar",
       "name": "Sugar bowl",
-      "price": 18
+      "price": 37
     },
     {
       "id": "mxhou1jxe8we",
