@@ -1,7 +1,49 @@
 {
-  "updated": "2026-12-09T12:00:00.000Z",
+  "updated": "2026-12-10T15:05:18.536Z",
   "items": [
-    { "id": "milk", "name": "Milk", "price": 12.5, "category": "Dairy", "unit": "1 L", "inStock": true, "added": "2026-12-01", "changed": "2026-12-01", "was": null },
-    { "id": "sugar", "name": "Sugar", "price": 18, "category": "Groceries", "unit": "1 kg", "inStock": true, "added": "2026-12-01", "changed": "2026-12-01", "was": null }
+    {
+      "inStock": true,
+      "category": "Dairy",
+      "unit": "null",
+      "was": 12.5,
+      "added": "2026-12-01",
+      "changed": "2026-12-10",
+      "id": "milk",
+      "name": "Ideal milk",
+      "price": 12
+    },
+    {
+      "inStock": true,
+      "category": "Groceries",
+      "unit": "null",
+      "was": 37,
+      "added": "2026-12-01",
+      "changed": "2026-12-10",
+      "id": "sugar",
+      "name": "Sugar bowl",
+      "price": 18
+    },
+    {
+      "id": "mxhou1jxe8we",
+      "name": "Gari mix big",
+      "price": 5,
+      "category": "Dairy",
+      "unit": "null",
+      "inStock": true,
+      "added": "2026-12-10",
+      "changed": "2026-12-10",
+      "was": null
+    },
+    {
+      "id": "mxhou1jxg89j",
+      "name": "Gari mix small",
+      "price": 1,
+      "category": "Dairy",
+      "unit": "null",
+      "inStock": true,
+      "added": "2026-12-10",
+      "changed": "2026-12-10",
+      "was": null
+    }
   ]
 }
